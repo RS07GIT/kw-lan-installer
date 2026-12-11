@@ -35,12 +35,12 @@ Read `%APPDATA%\Command & Conquer 3 Kane's Wrath\Profiles\*\Options.ini` (if pre
 **Done when:** `Options.ini` matches native display resolution (or no profile exists yet).
 
 ### 5. Live connectivity verification
-Ask the user to launch **Command & Conquer 3: Kane's Wrath** from Steam and open **Multiplayer → Network**. Then inspect `<installpath>\RetailExe\1.3\kwlan.log` for:
+Ask the user to launch **Command & Conquer 3: Kane's Wrath** from Steam and open **Multiplayer → Network**. Within ~1 second, `kwlan` injects live status lines directly into the in-game Network lobby chat (`AWS OK | IP 10.250.0.x | STUN ... | Room: ...`), and typing `/status` in lobby chat prints live peer/P2P/packet counters. Also inspect `<installpath>\RetailExe\1.3\kwlan.log` for:
 - `pure-Rust IAT hooks installed on main executable`
 - `WebSocket connected`
 - `received Welcome` with an assigned `virtual_ip=10.250.0.x`
 - `bound virtual LAN UDP socket` on port `8086`
 
-Once both players are in **Multiplayer → Network**, `kwlan.log` also records `DIRECT P2P UDP TUNNEL ACTIVE` (with measured `rtt_ms`), and hosted games appear natively in the LAN lobby.
+Once both players are in **Multiplayer → Network**, `kwlan` announces `DIRECT P2P active ... | RTT <N>ms` in both the in-game lobby chat and `kwlan.log`, and hosted games appear natively in the LAN lobby.
 
-**Done when:** `received Welcome` and a `10.250.0.x` virtual IP appear in `kwlan.log`, and the user can see the Network lobby cleanly.
+**Done when:** `received Welcome` and a `10.250.0.x` virtual IP appear in `kwlan.log` and the `kwlan` status banner appears in the in-game Network lobby chat.
