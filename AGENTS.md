@@ -35,7 +35,7 @@ Read `%APPDATA%\Command & Conquer 3 Kane's Wrath\Profiles\*\Options.ini` (if pre
 **Done when:** `Options.ini` matches native display resolution (or no profile exists yet).
 
 ### 5. Live connectivity verification
-Ask the user to launch **Command & Conquer 3: Kane's Wrath** from Steam and open **Multiplayer → Network**. Within ~1 second, `kwlan` injects live status lines directly into the in-game Network lobby chat (`AWS OK | IP 10.250.0.x | STUN ... | Room: ...`), and typing `/status` in lobby chat prints live peer/P2P/packet counters. Also inspect `<installpath>\RetailExe\1.3\kwlan.log` for:
+Ask the user to launch **Command & Conquer 3: Kane's Wrath** from Steam and open **Multiplayer → Network**. Within ~1 second, `kwlan` injects live status lines directly into the in-game Network lobby chat (`[kwlan] AWS OK | IP 10.250.0.x | STUN ... | Room: ...`), and typing `!status` in lobby chat prints live peer/P2P/packet counters. Also inspect `<installpath>\RetailExe\1.3\kwlan.log` for:
 - `pure-Rust IAT hooks installed on main executable`
 - `WebSocket connected`
 - `received Welcome` with an assigned `virtual_ip=10.250.0.x`
