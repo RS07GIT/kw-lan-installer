@@ -14,4 +14,5 @@ Point your AI assistant (Claude Code, Codex, Antigravity, Cursor, etc.) at this 
 - `winmm.dll` — 32-bit pure-Rust `winmm.dll` proxy + virtual LAN (`10.250.0.x`) + STUN/UDP hole-punching shim (zero non-system runtime dependencies).
 - `kwlan.ini` — preconfigured connection settings (`ServerUrl` and `Room`).
 - `SHA256SUMS.txt` — checksum for verifying `winmm.dll` integrity.
-- `TROUBLESHOOTING.md` — diagnostics for Direct3D launch crashes, NAT fallback, and clean uninstall.
+- `upload-logs.ps1` — helper script that collects `kwlan.log`, `kwlan.ini`, `Options.ini`, GPU/display info, recent `cnc3ep1.dat` crash events, and connectivity checks, then uploads them to a write-only S3 bucket (`powershell -NoProfile -ExecutionPolicy Bypass -File .\upload-logs.ps1`).
+- `TROUBLESHOOTING.md` — diagnostics for Direct3D launch crashes, log uploads, NAT fallback, and clean uninstall.

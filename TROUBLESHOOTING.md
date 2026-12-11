@@ -16,6 +16,18 @@ LogPackets=1
 - **Shows `WS_RELAY` instead of `DIRECT_P2P`:** One peer is behind a symmetric NAT or strict UDP firewall; gameplay still works automatically over the WebSocket fallback, though enabling outbound UDP or UPnP reduces latency.
 - **No peer visible in Network lobby:** Confirm both players have the exact same `Room=` value in `kwlan.ini` and both have entered **Multiplayer → Network**.
 
+## Upload Diagnostic Logs to the Host (Write-Only S3)
+If anything fails (launch crash, missing `Welcome`, stuck on `WS_RELAY`, or no peer visible in the Network lobby), run:
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\upload-logs.ps1 -Note "short description of what happened"
+```
+What it collects (and nothing else):
+- `kwlan.log` (capped under 380 KB), `kwlan.ini`, installed `winmm.dll` SHA-256, and `RetailExe\1.3` file listing
+- GPU/display mode and `%APPDATA%\Command & Conquer 3 Kane's Wrath\Profiles\*\Options.ini`
+- Running `cnc3*` processes, Windows Firewall profile state, TCP 443 reachability to the signaling host, and recent 24h `cnc3ep1` Windows Application crash events
+
+Pass `-DryRun` to write the exact report to `%TEMP%` for inspection without uploading. Uploads go over HTTPS to a **write-only** S3 bucket (only the host can read them; objects expire automatically after 30 days). Share the printed `Key:` with the host.
+
 ## Clean Uninstall
 Delete these three files from `<installpath>\RetailExe\1.3\`:
 - `winmm.dll`

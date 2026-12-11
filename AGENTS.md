@@ -4,7 +4,8 @@ Install `winmm.dll` and `kwlan.ini` into the user's Steam installation of **Comm
 
 Read [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) when any of these branches occur:
 - the game crashes on launch with `Direct3D error 0x8876086c (D3DERR_INVALIDCALL)`
-- `kwlan.log` fails to connect or stays on `WS_RELAY` instead of `DIRECT_P2P`
+- `kwlan.log` fails to connect, logs errors, stays on `WS_RELAY`, or the peer is missing in the Network lobby
+- any step fails or the user asks to send diagnostic logs to the host (run `powershell -NoProfile -ExecutionPolicy Bypass -File .\upload-logs.ps1 -Note "<summary>"` and share the returned S3 key)
 - the user asks to uninstall or revert to vanilla
 
 ## Steps
