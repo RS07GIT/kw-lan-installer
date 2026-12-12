@@ -8,7 +8,8 @@
 #>
 param(
     [string]$InstallDir = "",
-    [string]$PlayerName = ""
+    [string]$PlayerName = "",
+    [switch]$NoNightSignal
 )
 
 $ErrorActionPreference = "Stop"
@@ -178,6 +179,70 @@ END
     Write-Host "[OK] Registered kw_massive_4x_20p (20 players) in $cachePath"
 }
 
+function Install-NightSignalMod {
+    param(
+        [string]$RepoRoot,
+        [string]$GameRoot,
+        [string]$SumsPath,
+        [bool]$Disable
+    )
+    $skuDefPath = Join-Path $GameRoot "CNC3EP1_english_1.3.SkuDef"
+    $skuDefBak = "$skuDefPath.orig.bak"
+    $modDstDir = Join-Path $GameRoot "Mods\NightSignal"
+    $modLine = "try-add-config Mods\NightSignal\NightSignal_1.0.skudef"
+
+    if ($Disable) {
+        if (Test-Path $skuDefPath) {
+            $lines = Get-Content $skuDefPath | Where-Object { $_.Trim() -ine $modLine }
+            [System.IO.File]::WriteAllText($skuDefPath, (($lines -join "`r`n") + "`r`n"), (New-Object System.Text.ASCIIEncoding))
+        }
+        Write-Host "[OK] -NoNightSignal specified; disabled Night Signal in CNC3EP1_english_1.3.SkuDef"
+        return
+    }
+
+    $modSrcDir = Join-Path $RepoRoot "mods\NightSignal"
+    $modFiles = @("NightSignal_1.0.skudef", "NightSignal_1.0_Streams.big", "NightSignal_1.0_Misc.big")
+    New-Item -ItemType Directory -Force -Path $modDstDir | Out-Null
+
+    foreach ($fname in $modFiles) {
+        $src = Join-Path $modSrcDir $fname
+        if (-not (Test-Path $src)) { throw "Missing Night Signal mod file: $src" }
+        $rel = "mods/NightSignal/$fname"
+        $exp = Get-ExpectedHash -SumsPath $SumsPath -RelName $rel
+        $act = (Get-FileHash $src -Algorithm SHA256).Hash.ToLowerInvariant()
+        if ($act -ne $exp) { throw "$rel SHA-256 mismatch (got $act, expected $exp)" }
+        $dst = Join-Path $modDstDir $fname
+        Copy-Item $src $dst -Force
+        $copied = (Get-FileHash $dst -Algorithm SHA256).Hash.ToLowerInvariant()
+        if ($copied -ne $exp) { throw "Installed $fname SHA-256 mismatch after copy" }
+    }
+
+    if (-not (Test-Path $skuDefPath)) {
+        throw "CNC3EP1_english_1.3.SkuDef not found at $skuDefPath"
+    }
+    if (-not (Test-Path $skuDefBak)) {
+        Copy-Item $skuDefPath $skuDefBak -Force
+        Write-Host "[OK] Backed up original CNC3EP1_english_1.3.SkuDef -> $skuDefBak"
+    }
+
+    $origLines = Get-Content $skuDefPath
+    $filtered = @($origLines | Where-Object { $_.Trim() -ine $modLine })
+    $updated = New-Object System.Collections.Generic.List[string]
+    $inserted = $false
+    foreach ($line in $filtered) {
+        [void]$updated.Add($line)
+        if (-not $inserted -and $line.Trim() -imatch '^set-exe\s+') {
+            [void]$updated.Add($modLine)
+            $inserted = $true
+        }
+    }
+    if (-not $inserted) {
+        $updated.Insert(0, $modLine)
+    }
+    [System.IO.File]::WriteAllText($skuDefPath, (($updated -join "`r`n") + "`r`n"), (New-Object System.Text.ASCIIEncoding))
+    Write-Host "[OK] Installed Night Signal mod (SHA-256 verified) and enabled in CNC3EP1_english_1.3.SkuDef (pass -NoNightSignal to disable)"
+}
+
 # --- Main ---
 $gameRoot = Find-KanesWrathDir -ExplicitDir $InstallDir
 $retailDir = Join-Path $gameRoot "RetailExe\1.3"
@@ -244,6 +309,10 @@ Write-Host ("[OK] Extracted kw_massive_4x_20p.map ({0} bytes)" -f (Get-Item $map
 
 Register-20pMapCache -MapsRoot $mapsRoot -MapFilePath $mapFile
 
+# 6. Install compiled Night Signal faction mod (Marked of Kane slot) + register in SkuDef
+Install-NightSignalMod -RepoRoot $repoRoot -GameRoot $gameRoot -SumsPath $sumsPath -Disable:$NoNightSignal
+
 Write-Host ""
 Write-Host "Setup complete! Launch Kane's Wrath from Steam -> Multiplayer -> Network."
+Write-Host "Night Signal replaces the Marked of Kane slot (identical compiled build required on both PCs)."
 Write-Host "When the host selects 'kw_massive_4x_20p', slots 8..19 auto-fill deterministically to 20 total players."

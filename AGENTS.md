@@ -16,9 +16,9 @@ Ask the user for their preferred `PlayerName` (or reuse their existing `PlayerNa
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install-20p-setup.ps1 -PlayerName "<name>"
 ```
-Pass `-InstallDir "<path>"` only if auto-detection cannot find Steam's `Command and Conquer 3 - Kane's Wrath` folder. The script installs and SHA-256-verifies `winmm.dll`, writes the synced `kwlan.ini`, backs up `cnc3ep1.dat` to `cnc3ep1.dat.orig.bak` and enables 4GB `LAA`, extracts `maps/kw_massive_4x_20p.zip`, and registers `kw_massive_4x_20p` in `%APPDATA%\Command & Conquer 3 Kane's Wrath\Maps\MapCache.ini`.
+Pass `-InstallDir "<path>"` only if auto-detection cannot find Steam's `Command and Conquer 3 - Kane's Wrath` folder (and pass `-NoNightSignal` only if the user explicitly wants vanilla Marked of Kane instead of the Night Signal mod). The script installs and SHA-256-verifies `winmm.dll`, writes the synced `kwlan.ini`, backs up `cnc3ep1.dat` to `cnc3ep1.dat.orig.bak` and enables 4GB `LAA`, extracts `maps/kw_massive_4x_20p.zip`, registers `kw_massive_4x_20p` in `%APPDATA%\Command & Conquer 3 Kane's Wrath\Maps\MapCache.ini`, and installs the SHA-256-verified compiled **Night Signal** mod into `<installpath>\Mods\NightSignal\` with `try-add-config Mods\NightSignal\NightSignal_1.0.skudef` in `CNC3EP1_english_1.3.SkuDef` (backing up the original to `CNC3EP1_english_1.3.SkuDef.orig.bak`).
 
-**Done when:** `install-20p-setup.ps1` exits `0` and prints `[OK]` for `winmm.dll` SHA-256, `kwlan.ini`, `cnc3ep1.dat` LAA, `kw_massive_4x_20p.map`, and `MapCache.ini`.
+**Done when:** `install-20p-setup.ps1` exits `0` and prints `[OK]` for `winmm.dll` SHA-256, `kwlan.ini`, `cnc3ep1.dat` LAA, `kw_massive_4x_20p.map`, `MapCache.ini`, and `Night Signal mod (SHA-256 verified)`.
 
 ### 2. Verify multiplayer parity settings
 Confirm `<installpath>\RetailExe\1.3\kwlan.ini` preserves these exact repo values (mismatches cause multiplayer desync):

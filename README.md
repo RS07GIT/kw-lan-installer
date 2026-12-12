@@ -25,10 +25,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install-20p-setup.ps1 -Pla
 ## Files in This Repo
 
 - `AGENTS.md` (`CLAUDE.md`) — ordered installation runbook and verification criteria for agents.
-- `install-20p-setup.ps1` — idempotent PowerShell installer (verifies checksums, installs `winmm.dll` + `kwlan.ini`, enables 4GB `LAA` on `cnc3ep1.dat` with backup, extracts `kw_massive_4x_20p`, and registers `MapCache.ini`).
+- `install-20p-setup.ps1` — idempotent PowerShell installer (verifies checksums, installs `winmm.dll` + `kwlan.ini`, enables 4GB `LAA` on `cnc3ep1.dat` with backup, extracts `kw_massive_4x_20p`, registers `MapCache.ini`, and installs the compiled **Night Signal** mod into `Mods\NightSignal` + `CNC3EP1_english_1.3.SkuDef`; pass `-NoNightSignal` to disable the mod).
+- `mods/NightSignal/` — compiled **Night Signal** faction mod (`NightSignal_1.0.skudef`, `NightSignal_1.0_Streams.big`, `NightSignal_1.0_Misc.big`), replacing the Marked of Kane slot with identical compiled streams on both PCs for LAN sync.
 - `winmm.dll` — 32-bit pure-Rust virtual LAN + STUN/UDP P2P shim + 20-player engine unlock, crash guards, camera zoom-out, and deterministic 20-AI scheduler.
 - `kwlan.ini` — preconfigured room and synchronized multiplayer engine settings.
 - `maps/kw_massive_4x_20p.zip` — 4× scale (`1200×1200`) 20-player procedural map + minimap TGA.
-- `SHA256SUMS.txt` — integrity checksums for `winmm.dll` and `maps/kw_massive_4x_20p.zip`.
+- `SHA256SUMS.txt` — integrity checksums for `winmm.dll`, `maps/kw_massive_4x_20p.zip`, and `mods/NightSignal/*`.
 - `upload-logs.ps1` — collects diagnostic logs and uploads them to the host's write-only S3 bucket.
 - `TROUBLESHOOTING.md` — fixes for Windows Defender false positives, Direct3D crashes, desyncs, log uploads, and clean uninstall.
