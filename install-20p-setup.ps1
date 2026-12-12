@@ -160,26 +160,26 @@ MapCache $key
   extentMax = X:12000.00 Y:12000.00 Z:0.00
   displayName = k_00w_00_5F_00m_00a_00s_00s_00i_00v_00e_00_5F_004_00x_00_5F_002_000_00p_00
   description = 1_002_000_000_00x_001_002_000_000_00_20_002_000_00P_00_20_00p_00r_00o_00c_00e_00d_00u_00r_00a_00l_00
-  Player_1_Start = X:7331.92 Y:1405.72 Z:0.00
-  Player_2_Start = X:8729.67 Y:1978.47 Z:0.00
-  Player_3_Start = X:10562.98 Y:7322.84 Z:0.00
-  Player_4_Start = X:10123.17 Y:8798.66 Z:0.00
-  Player_5_Start = X:4653.30 Y:10645.27 Z:0.00
-  Player_6_Start = X:3226.27 Y:10086.45 Z:0.00
-  Player_7_Start = X:1230.67 Y:4617.34 Z:0.00
-  Player_8_Start = X:2053.57 Y:3321.31 Z:0.00
-  Player_9_Start = X:9783.83 Y:3061.50 Z:0.00
-  Player_10_Start = X:10627.07 Y:4331.16 Z:0.00
-  Player_11_Start = X:10828.91 Y:5845.48 Z:0.00
-  Player_12_Start = X:8937.23 Y:9782.19 Z:0.00
-  Player_13_Start = X:7680.00 Y:10658.03 Z:0.00
-  Player_14_Start = X:6152.02 Y:10750.81 Z:0.00
-  Player_15_Start = X:2225.80 Y:8931.03 Z:0.00
-  Player_16_Start = X:1295.84 Y:7696.64 Z:0.00
-  Player_17_Start = X:1124.11 Y:6156.02 Z:0.00
-  Player_18_Start = X:3046.68 Y:2197.09 Z:0.00
-  Player_19_Start = X:4299.66 Y:1285.59 Z:0.00
-  Player_20_Start = X:5847.20 Y:1224.82 Z:0.00
+  Player_1_Start = X:7192.95 Y:1885.07 Z:0.00
+  Player_2_Start = X:8431.80 Y:2417.31 Z:0.00
+  Player_3_Start = X:10096.35 Y:7187.56 Z:0.00
+  Player_4_Start = X:9643.01 Y:8472.74 Z:0.00
+  Player_5_Start = X:4798.28 Y:10145.19 Z:0.00
+  Player_6_Start = X:3542.05 Y:9621.22 Z:0.00
+  Player_7_Start = X:1781.19 Y:4776.94 Z:0.00
+  Player_8_Start = X:2461.88 Y:3598.45 Z:0.00
+  Player_9_Start = X:9387.27 Y:3369.46 Z:0.00
+  Player_10_Start = X:10105.81 Y:4519.16 Z:0.00
+  Player_11_Start = X:10310.60 Y:5862.07 Z:0.00
+  Player_12_Start = X:8629.78 Y:9386.30 Z:0.00
+  Player_13_Start = X:7487.46 Y:10124.19 Z:0.00
+  Player_14_Start = X:6136.45 Y:10264.25 Z:0.00
+  Player_15_Start = X:2618.44 Y:8626.10 Z:0.00
+  Player_16_Start = X:1848.43 Y:7497.34 Z:0.00
+  Player_17_Start = X:1661.52 Y:6138.82 Z:0.00
+  Player_18_Start = X:3360.67 Y:2601.41 Z:0.00
+  Player_19_Start = X:4500.47 Y:1842.35 Z:0.00
+  Player_20_Start = X:5863.09 Y:1721.29 Z:0.00
 END
 "@
     }
