@@ -65,6 +65,8 @@ function Find-KanesWrathDir {
 $mapName = switch ($Map.Trim().ToLowerInvariant()) {
     "4x" { "kw_massive_4x_20p" }
     "5x" { "kw_massive_5x_20p" }
+    "corridor" { "kw_corridor_2v18_20p" }
+    "2v18" { "kw_corridor_2v18_20p" }
     default { $Map.Trim() }
 }
 

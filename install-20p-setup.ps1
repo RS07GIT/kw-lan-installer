@@ -144,6 +144,44 @@ MapCache $key
   Player_8_Start = X:5374.58 Y:1606.99 Z:0.00
 END
 "@
+    } elseif ($MapName -ieq "kw_corridor_2v18_20p") {
+        $matchPat = '^MapCache\s+.*kw_5Fcorridor_5F2v18_5F20p'
+        $entry = @"
+MapCache $key
+  fileSize = $fileSize
+  fileCRC = 0
+  timestampLo = 0
+  timestampHi = 0
+  isOfficial = no
+  isMultiplayer = yes
+  isScenarioMP = no
+  numPlayers = 20
+  extentMin = X:0.00 Y:0.00 Z:0.00
+  extentMax = X:14000.00 Y:9000.00 Z:0.00
+  displayName = k_00w_00_5F_00c_00o_00r_00r_00i_00d_00o_00r_00_5F_002_00v_001_008_00_5F_002_000_00p_00
+  description = 1_004_000_000_00x_009_000_000_00_20_002_000_00P_00_20_00p_00r_00o_00c_00e_00d_00u_00r_00a_00l_00
+  Player_1_Start = X:2250.00 Y:3450.00 Z:0.00
+  Player_2_Start = X:2250.00 Y:5550.00 Z:0.00
+  Player_3_Start = X:8829.62 Y:4048.51 Z:0.00
+  Player_4_Start = X:10083.06 Y:2056.80 Z:0.00
+  Player_5_Start = X:12003.44 Y:2508.28 Z:0.00
+  Player_6_Start = X:12670.38 Y:4951.49 Z:0.00
+  Player_7_Start = X:11416.94 Y:6943.20 Z:0.00
+  Player_8_Start = X:9496.56 Y:6491.72 Z:0.00
+  Player_9_Start = X:9061.25 Y:3200.00 Z:0.00
+  Player_10_Start = X:9496.56 Y:2508.28 Z:0.00
+  Player_11_Start = X:10750.00 Y:1900.00 Z:0.00
+  Player_12_Start = X:11416.94 Y:2056.80 Z:0.00
+  Player_13_Start = X:12438.75 Y:3200.00 Z:0.00
+  Player_14_Start = X:12670.38 Y:4048.51 Z:0.00
+  Player_15_Start = X:12438.75 Y:5800.00 Z:0.00
+  Player_16_Start = X:12003.44 Y:6491.72 Z:0.00
+  Player_17_Start = X:10750.00 Y:7100.00 Z:0.00
+  Player_18_Start = X:10083.06 Y:6943.20 Z:0.00
+  Player_19_Start = X:9061.25 Y:5800.00 Z:0.00
+  Player_20_Start = X:8829.62 Y:4951.49 Z:0.00
+END
+"@
     } else {
         $matchPat = '^MapCache\s+.*kw_5Fmassive_5F4x_5F20p'
         $entry = @"
@@ -289,8 +327,9 @@ $dxvkDllSrc = Join-Path $repoRoot "dxvk\d3d9.dll"
 $dxvkConfSrc = Join-Path $repoRoot "dxvk\dxvk.conf"
 $mapZip4x = Join-Path $repoRoot "maps\kw_massive_4x_20p.zip"
 $mapZip5x = Join-Path $repoRoot "maps\kw_massive_5x_20p.zip"
+$mapZipCorridor = Join-Path $repoRoot "maps\kw_corridor_2v18_20p.zip"
 
-Write-Host "Installing Kane's Wrath Serverless LAN + 20-Player Maps (4x & 5x) into:"
+Write-Host "Installing Kane's Wrath Serverless LAN + 20-Player Maps (4x, 5x & 2v18 Corridor) into:"
 Write-Host "  Game: $retailDir"
 
 # 1. Verify checksums
@@ -306,6 +345,12 @@ if (Test-Path $mapZip5x) {
     $expZip5x = Get-ExpectedHash -SumsPath $sumsPath -RelName "maps/kw_massive_5x_20p.zip"
     $actZip5x = (Get-FileHash $mapZip5x -Algorithm SHA256).Hash.ToLowerInvariant()
     if ($actZip5x -ne $expZip5x) { throw "maps/kw_massive_5x_20p.zip SHA-256 mismatch (got $actZip5x, expected $expZip5x)" }
+}
+
+if (Test-Path $mapZipCorridor) {
+    $expZipCorridor = Get-ExpectedHash -SumsPath $sumsPath -RelName "maps/kw_corridor_2v18_20p.zip"
+    $actZipCorridor = (Get-FileHash $mapZipCorridor -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($actZipCorridor -ne $expZipCorridor) { throw "maps/kw_corridor_2v18_20p.zip SHA-256 mismatch (got $actZipCorridor, expected $expZipCorridor)" }
 }
 
 # 2. Preserve existing PlayerName if already configured and not overridden
@@ -378,6 +423,16 @@ if (Test-Path $mapZip5x) {
     if (-not (Test-Path $mapFile5x)) { throw "Extraction failed: $mapFile5x not found" }
     Write-Host ("[OK] Extracted kw_massive_5x_20p.map ({0} bytes)" -f (Get-Item $mapFile5x).Length)
     Register-20pMapCache -MapsRoot $mapsRoot -MapFilePath $mapFile5x -MapName "kw_massive_5x_20p"
+}
+
+if (Test-Path $mapZipCorridor) {
+    $mapDestDirCorridor = Join-Path $mapsRoot "kw_corridor_2v18_20p"
+    New-Item -ItemType Directory -Force -Path $mapDestDirCorridor | Out-Null
+    Expand-Archive -Path $mapZipCorridor -DestinationPath $mapDestDirCorridor -Force
+    $mapFileCorridor = Join-Path $mapDestDirCorridor "kw_corridor_2v18_20p.map"
+    if (-not (Test-Path $mapFileCorridor)) { throw "Extraction failed: $mapFileCorridor not found" }
+    Write-Host ("[OK] Extracted kw_corridor_2v18_20p.map ({0} bytes)" -f (Get-Item $mapFileCorridor).Length)
+    Register-20pMapCache -MapsRoot $mapsRoot -MapFilePath $mapFileCorridor -MapName "kw_corridor_2v18_20p"
 }
 
 # 6. Install compiled Night Signal faction mod (Marked of Kane slot) + register in SkuDef
