@@ -127,24 +127,24 @@ MapCache $key
   displayName = k_00w_00_5F_00m_00a_00s_00s_00i_00v_00e_00_5F_004_00x_00_5F_002_000_00p_00
   description = 1_002_000_000_00x_001_002_000_000_00_20_002_000_00P_00_20_00p_00r_00o_00c_00e_00d_00u_00r_00a_00l_00
   Player_1_Start = X:7331.92 Y:1405.72 Z:0.00
-  Player_2_Start = X:10627.07 Y:4331.16 Z:0.00
+  Player_2_Start = X:8729.67 Y:1978.47 Z:0.00
   Player_3_Start = X:10562.98 Y:7322.84 Z:0.00
-  Player_4_Start = X:7680.00 Y:10658.03 Z:0.00
+  Player_4_Start = X:10123.17 Y:8798.66 Z:0.00
   Player_5_Start = X:4653.30 Y:10645.27 Z:0.00
-  Player_6_Start = X:1295.84 Y:7696.64 Z:0.00
+  Player_6_Start = X:3226.27 Y:10086.45 Z:0.00
   Player_7_Start = X:1230.67 Y:4617.34 Z:0.00
-  Player_8_Start = X:4299.66 Y:1285.59 Z:0.00
-  Player_9_Start = X:8729.67 Y:1978.47 Z:0.00
-  Player_10_Start = X:9783.83 Y:3061.50 Z:0.00
+  Player_8_Start = X:2053.57 Y:3321.31 Z:0.00
+  Player_9_Start = X:9783.83 Y:3061.50 Z:0.00
+  Player_10_Start = X:10627.07 Y:4331.16 Z:0.00
   Player_11_Start = X:10828.91 Y:5845.48 Z:0.00
-  Player_12_Start = X:10123.17 Y:8798.66 Z:0.00
-  Player_13_Start = X:8937.23 Y:9782.19 Z:0.00
+  Player_12_Start = X:8937.23 Y:9782.19 Z:0.00
+  Player_13_Start = X:7680.00 Y:10658.03 Z:0.00
   Player_14_Start = X:6152.02 Y:10750.81 Z:0.00
-  Player_15_Start = X:3226.27 Y:10086.45 Z:0.00
-  Player_16_Start = X:2225.80 Y:8931.03 Z:0.00
+  Player_15_Start = X:2225.80 Y:8931.03 Z:0.00
+  Player_16_Start = X:1295.84 Y:7696.64 Z:0.00
   Player_17_Start = X:1124.11 Y:6156.02 Z:0.00
-  Player_18_Start = X:2053.57 Y:3321.31 Z:0.00
-  Player_19_Start = X:3046.68 Y:2197.09 Z:0.00
+  Player_18_Start = X:3046.68 Y:2197.09 Z:0.00
+  Player_19_Start = X:4299.66 Y:1285.59 Z:0.00
   Player_20_Start = X:5847.20 Y:1224.82 Z:0.00
 END
 "@
