@@ -191,6 +191,8 @@ $dllPath = if ($resolvedGameDir) { Join-Path $resolvedGameDir "winmm.dll" } else
 $exePath = if ($resolvedGameDir) { Join-Path $resolvedGameDir "cnc3ep1.dat" } else { "" }
 $crashSnapPath = if ($resolvedGameDir) { Join-Path $resolvedGameDir "kwlan-crash-report.txt" } else { "" }
 $crashUploadedPath = if ($resolvedGameDir) { Join-Path $resolvedGameDir "kwlan-crash-report.uploaded.txt" } else { "" }
+$desyncSnapPath = if ($resolvedGameDir) { Join-Path $resolvedGameDir "kwlan-desync-report.txt" } else { "" }
+$desyncUploadedPath = if ($resolvedGameDir) { Join-Path $resolvedGameDir "kwlan-desync-report.uploaded.txt" } else { "" }
 $iniInfo = Parse-KwlanIni -Path $iniPath
 if ($iniInfo.CrashUploadUrl -and -not $PSBoundParameters.ContainsKey("UploadUrl")) {
     $UploadUrl = $iniInfo.CrashUploadUrl
@@ -283,6 +285,21 @@ if (-not $snapText) {
 }
 if ($snapText) {
     $null = $sb.AppendLine($snapText.Trim())
+} else {
+    $null = $sb.AppendLine("<NONE>")
+}
+
+$null = $sb.AppendLine("")
+$null = $sb.AppendLine("=== IN-PROCESS DESYNC SNAPSHOT (kwlan-desync-report.txt) ===")
+$desyncText = Read-TextShared -Path $desyncSnapPath
+if (-not $desyncText) {
+    $desyncText = Read-TextShared -Path $desyncUploadedPath
+    if ($desyncText) {
+        $null = $sb.AppendLine("[from kwlan-desync-report.uploaded.txt]")
+    }
+}
+if ($desyncText) {
+    $null = $sb.AppendLine($desyncText.Trim())
 } else {
     $null = $sb.AppendLine("<NONE>")
 }
@@ -512,6 +529,9 @@ if ($resolvedGameDir) {
         Set-Content -Path (Join-Path $resolvedGameDir "kwlan-last-upload.txt") -Value $receipt -Encoding UTF8
         if (Test-Path $crashSnapPath) {
             Move-Item -Path $crashSnapPath -Destination $crashUploadedPath -Force
+        }
+        if (Test-Path $desyncSnapPath) {
+            Move-Item -Path $desyncSnapPath -Destination $desyncUploadedPath -Force
         }
     } catch {
         # Non-fatal receipt write failure
