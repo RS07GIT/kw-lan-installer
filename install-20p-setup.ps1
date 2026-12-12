@@ -185,6 +185,7 @@ $exePath = Join-Path $retailDir "cnc3ep1.dat"
 $sumsPath = Join-Path $repoRoot "SHA256SUMS.txt"
 $dllSrc = Join-Path $repoRoot "winmm.dll"
 $iniSrc = Join-Path $repoRoot "kwlan.ini"
+$uploadSrc = Join-Path $repoRoot "upload-logs.ps1"
 $mapZip = Join-Path $repoRoot "maps\kw_massive_4x_20p.zip"
 
 Write-Host "Installing Kane's Wrath Serverless LAN + 20-Player Map into:"
@@ -223,6 +224,11 @@ if (-not [string]::IsNullOrWhiteSpace($PlayerName)) {
 }
 [System.IO.File]::WriteAllText($iniDst, $iniContent, (New-Object System.Text.UTF8Encoding($false)))
 Write-Host ("[OK] Installed kwlan.ini (PlayerName={0})" -f $(if ($PlayerName) { $PlayerName } else { "Friend" }))
+
+if (Test-Path $uploadSrc) {
+    Copy-Item $uploadSrc (Join-Path $retailDir "upload-logs.ps1") -Force
+    Write-Host "[OK] Installed upload-logs.ps1 (enables automatic crash/OOM report uploads to S3)"
+}
 
 # 4. Enable 4GB Large Address Aware on cnc3ep1.dat (required for 20-player massive maps)
 Enable-LargeAddressAware -ExePath $exePath
