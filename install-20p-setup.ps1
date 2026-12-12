@@ -9,6 +9,7 @@
 param(
     [string]$InstallDir = "",
     [string]$PlayerName = "",
+    [switch]$NoDxvk,
     [switch]$NoNightSignal
 )
 
@@ -251,6 +252,8 @@ $sumsPath = Join-Path $repoRoot "SHA256SUMS.txt"
 $dllSrc = Join-Path $repoRoot "winmm.dll"
 $iniSrc = Join-Path $repoRoot "kwlan.ini"
 $uploadSrc = Join-Path $repoRoot "upload-logs.ps1"
+$dxvkDllSrc = Join-Path $repoRoot "dxvk\d3d9.dll"
+$dxvkConfSrc = Join-Path $repoRoot "dxvk\dxvk.conf"
 $mapZip = Join-Path $repoRoot "maps\kw_massive_4x_20p.zip"
 
 Write-Host "Installing Kane's Wrath Serverless LAN + 20-Player Map into:"
@@ -292,7 +295,26 @@ Write-Host ("[OK] Installed kwlan.ini (PlayerName={0})" -f $(if ($PlayerName) { 
 
 if (Test-Path $uploadSrc) {
     Copy-Item $uploadSrc (Join-Path $retailDir "upload-logs.ps1") -Force
-    Write-Host "[OK] Installed upload-logs.ps1 (enables automatic crash/OOM report uploads to S3)"
+    Write-Host "[OK] Installed upload-logs.ps1 (enables automatic crash/OOM/desync report uploads to S3)"
+}
+
+# 3b. Install 32-bit DXVK (D3D9 -> Vulkan) to cut 32-bit VA mirroring and draw-call CPU overhead
+$dxvkDllDst = Join-Path $retailDir "d3d9.dll"
+$dxvkConfDst = Join-Path $retailDir "dxvk.conf"
+if ($NoDxvk) {
+    foreach ($f in @($dxvkDllDst, $dxvkConfDst)) {
+        if (Test-Path $f) { Remove-Item $f -Force }
+    }
+    Write-Host "[OK] -NoDxvk specified; using stock Windows Direct3D9"
+} elseif ((Test-Path $dxvkDllSrc) -and (Test-Path "$env:WINDIR\SysWOW64\vulkan-1.dll")) {
+    $expDxvk = Get-ExpectedHash -SumsPath $sumsPath -RelName "dxvk/d3d9.dll"
+    $actDxvk = (Get-FileHash $dxvkDllSrc -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($actDxvk -ne $expDxvk) { throw "dxvk/d3d9.dll SHA-256 mismatch (got $actDxvk, expected $expDxvk)" }
+    Copy-Item $dxvkDllSrc $dxvkDllDst -Force
+    if (Test-Path $dxvkConfSrc) { Copy-Item $dxvkConfSrc $dxvkConfDst -Force }
+    Write-Host "[OK] Installed 32-bit DXVK (d3d9.dll -> Vulkan + dxvk.conf) for extra 32-bit VA headroom (pass -NoDxvk to disable)"
+} else {
+    Write-Host "[INFO] 32-bit Vulkan runtime not detected; skipping DXVK and keeping stock Direct3D9"
 }
 
 # 4. Enable 4GB Large Address Aware on cnc3ep1.dat (required for 20-player massive maps)

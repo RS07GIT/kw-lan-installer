@@ -212,7 +212,7 @@ $null = $sb.AppendLine("GameDir:      $(if ($resolvedGameDir) { $resolvedGameDir
 $null = $sb.AppendLine("")
 $null = $sb.AppendLine("=== INSTALLED FILES & 4GB LAA CHECK ===")
 if ($resolvedGameDir) {
-    foreach ($fname in @("cnc3ep1.dat", "cnc3ep1.dat.orig.bak", "winmm.dll", "kwlan.ini", "kwlan.log", "upload-logs.ps1")) {
+    foreach ($fname in @("cnc3ep1.dat", "cnc3ep1.dat.orig.bak", "winmm.dll", "d3d9.dll", "dxvk.conf", "kwlan.ini", "kwlan.log", "upload-logs.ps1")) {
         $fp = Join-Path $resolvedGameDir $fname
         if (Test-Path $fp) {
             $fi = Get-Item $fp
