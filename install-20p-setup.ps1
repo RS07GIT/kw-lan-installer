@@ -109,12 +109,44 @@ function Escape-SageMapKey {
 }
 
 function Register-20pMapCache {
-    param([string]$MapsRoot, [string]$MapFilePath)
+    param(
+        [string]$MapsRoot,
+        [string]$MapFilePath,
+        [string]$MapName = "kw_massive_4x_20p"
+    )
     $cachePath = Join-Path $MapsRoot "MapCache.ini"
     $key = Escape-SageMapKey $MapFilePath
     $fileSize = (Get-Item $MapFilePath).Length
 
-    $entry = @"
+    if ($MapName -ieq "kw_massive_5x_20p") {
+        $matchPat = '^MapCache\s+.*kw_5Fmassive_5F5x_5F20p'
+        $entry = @"
+MapCache $key
+  fileSize = $fileSize
+  fileCRC = 0
+  timestampLo = 0
+  timestampHi = 0
+  isOfficial = no
+  isMultiplayer = yes
+  isScenarioMP = no
+  numPlayers = 20
+  extentMin = X:0.00 Y:0.00 Z:0.00
+  extentMax = X:15000.00 Y:15000.00 Z:0.00
+  displayName = k_00w_00_5F_00m_00a_00s_00s_00i_00v_00e_00_5F_005_00x_00_5F_002_000_00p_00
+  description = 1_005_000_000_000_00x_001_005_000_000_000_00_20_002_000_00P_00_20_00p_00r_00o_00c_00e_00d_00u_00r_00a_00l_00
+  Player_1_Start = X:9164.89 Y:1757.15 Z:0.00
+  Player_2_Start = X:13283.83 Y:5413.96 Z:0.00
+  Player_3_Start = X:13203.73 Y:9153.55 Z:0.00
+  Player_4_Start = X:9600.00 Y:13322.54 Z:0.00
+  Player_5_Start = X:5816.63 Y:13306.59 Z:0.00
+  Player_6_Start = X:1619.80 Y:9620.80 Z:0.00
+  Player_7_Start = X:1538.34 Y:5771.67 Z:0.00
+  Player_8_Start = X:5374.58 Y:1606.99 Z:0.00
+END
+"@
+    } else {
+        $matchPat = '^MapCache\s+.*kw_5Fmassive_5F4x_5F20p'
+        $entry = @"
 MapCache $key
   fileSize = $fileSize
   fileCRC = 0
@@ -150,12 +182,13 @@ MapCache $key
   Player_20_Start = X:5847.20 Y:1224.82 Z:0.00
 END
 "@
+    }
 
     $kept = New-Object System.Collections.Generic.List[string]
     if (Test-Path $cachePath) {
         $skip = $false
         foreach ($line in (Get-Content $cachePath)) {
-            if (-not $skip -and $line -match '^MapCache\s+.*kw_5Fmassive_5F4x_5F20p') {
+            if (-not $skip -and $line -match $matchPat) {
                 $skip = $true
                 continue
             }
@@ -177,7 +210,7 @@ END
     }
     $finalText = ($kept -join "`r`n") + "`r`n" + ($entry -replace "`r?`n", "`r`n") + "`r`n"
     [System.IO.File]::WriteAllText($cachePath, $finalText, (New-Object System.Text.UTF8Encoding($false)))
-    Write-Host "[OK] Registered kw_massive_4x_20p (20 players) in $cachePath"
+    Write-Host "[OK] Registered $MapName (20 players) in $cachePath"
 }
 
 function Install-NightSignalMod {
@@ -254,9 +287,10 @@ $iniSrc = Join-Path $repoRoot "kwlan.ini"
 $uploadSrc = Join-Path $repoRoot "upload-logs.ps1"
 $dxvkDllSrc = Join-Path $repoRoot "dxvk\d3d9.dll"
 $dxvkConfSrc = Join-Path $repoRoot "dxvk\dxvk.conf"
-$mapZip = Join-Path $repoRoot "maps\kw_massive_4x_20p.zip"
+$mapZip4x = Join-Path $repoRoot "maps\kw_massive_4x_20p.zip"
+$mapZip5x = Join-Path $repoRoot "maps\kw_massive_5x_20p.zip"
 
-Write-Host "Installing Kane's Wrath Serverless LAN + 20-Player Map into:"
+Write-Host "Installing Kane's Wrath Serverless LAN + 20-Player Maps (4x & 5x) into:"
 Write-Host "  Game: $retailDir"
 
 # 1. Verify checksums
@@ -264,9 +298,15 @@ $expDll = Get-ExpectedHash -SumsPath $sumsPath -RelName "winmm.dll"
 $actDll = (Get-FileHash $dllSrc -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($actDll -ne $expDll) { throw "winmm.dll SHA-256 mismatch (got $actDll, expected $expDll)" }
 
-$expZip = Get-ExpectedHash -SumsPath $sumsPath -RelName "maps/kw_massive_4x_20p.zip"
-$actZip = (Get-FileHash $mapZip -Algorithm SHA256).Hash.ToLowerInvariant()
-if ($actZip -ne $expZip) { throw "maps/kw_massive_4x_20p.zip SHA-256 mismatch (got $actZip, expected $expZip)" }
+$expZip4x = Get-ExpectedHash -SumsPath $sumsPath -RelName "maps/kw_massive_4x_20p.zip"
+$actZip4x = (Get-FileHash $mapZip4x -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($actZip4x -ne $expZip4x) { throw "maps/kw_massive_4x_20p.zip SHA-256 mismatch (got $actZip4x, expected $expZip4x)" }
+
+if (Test-Path $mapZip5x) {
+    $expZip5x = Get-ExpectedHash -SumsPath $sumsPath -RelName "maps/kw_massive_5x_20p.zip"
+    $actZip5x = (Get-FileHash $mapZip5x -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($actZip5x -ne $expZip5x) { throw "maps/kw_massive_5x_20p.zip SHA-256 mismatch (got $actZip5x, expected $expZip5x)" }
+}
 
 # 2. Preserve existing PlayerName if already configured and not overridden
 $iniDst = Join-Path $retailDir "kwlan.ini"
@@ -320,16 +360,25 @@ if ($NoDxvk) {
 # 4. Enable 4GB Large Address Aware on cnc3ep1.dat (required for 20-player massive maps)
 Enable-LargeAddressAware -ExePath $exePath
 
-# 5. Extract kw_massive_4x_20p map + register in MapCache.ini
+# 5. Extract kw_massive_4x_20p & kw_massive_5x_20p maps + register in MapCache.ini
 $mapsRoot = Join-Path $env:APPDATA "Command & Conquer 3 Kane's Wrath\Maps"
-$mapDestDir = Join-Path $mapsRoot "kw_massive_4x_20p"
-New-Item -ItemType Directory -Force -Path $mapDestDir | Out-Null
-Expand-Archive -Path $mapZip -DestinationPath $mapDestDir -Force
-$mapFile = Join-Path $mapDestDir "kw_massive_4x_20p.map"
-if (-not (Test-Path $mapFile)) { throw "Extraction failed: $mapFile not found" }
-Write-Host ("[OK] Extracted kw_massive_4x_20p.map ({0} bytes)" -f (Get-Item $mapFile).Length)
+$mapDestDir4x = Join-Path $mapsRoot "kw_massive_4x_20p"
+New-Item -ItemType Directory -Force -Path $mapDestDir4x | Out-Null
+Expand-Archive -Path $mapZip4x -DestinationPath $mapDestDir4x -Force
+$mapFile4x = Join-Path $mapDestDir4x "kw_massive_4x_20p.map"
+if (-not (Test-Path $mapFile4x)) { throw "Extraction failed: $mapFile4x not found" }
+Write-Host ("[OK] Extracted kw_massive_4x_20p.map ({0} bytes)" -f (Get-Item $mapFile4x).Length)
+Register-20pMapCache -MapsRoot $mapsRoot -MapFilePath $mapFile4x -MapName "kw_massive_4x_20p"
 
-Register-20pMapCache -MapsRoot $mapsRoot -MapFilePath $mapFile
+if (Test-Path $mapZip5x) {
+    $mapDestDir5x = Join-Path $mapsRoot "kw_massive_5x_20p"
+    New-Item -ItemType Directory -Force -Path $mapDestDir5x | Out-Null
+    Expand-Archive -Path $mapZip5x -DestinationPath $mapDestDir5x -Force
+    $mapFile5x = Join-Path $mapDestDir5x "kw_massive_5x_20p.map"
+    if (-not (Test-Path $mapFile5x)) { throw "Extraction failed: $mapFile5x not found" }
+    Write-Host ("[OK] Extracted kw_massive_5x_20p.map ({0} bytes)" -f (Get-Item $mapFile5x).Length)
+    Register-20pMapCache -MapsRoot $mapsRoot -MapFilePath $mapFile5x -MapName "kw_massive_5x_20p"
+}
 
 # 6. Install compiled Night Signal faction mod (Marked of Kane slot) + register in SkuDef
 Install-NightSignalMod -RepoRoot $repoRoot -GameRoot $gameRoot -SumsPath $sumsPath -Disable:$NoNightSignal
