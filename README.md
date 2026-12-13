@@ -31,5 +31,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install-20p-setup.ps1 -Pla
 - `kwlan.ini` — preconfigured room and synchronized multiplayer engine settings.
 - `maps/kw_massive_4x_20p.zip` — 4× scale (`1200×1200`) 20-player procedural map + minimap TGA.
 - `SHA256SUMS.txt` — integrity checksums for `winmm.dll`, `maps/kw_massive_4x_20p.zip`, and `mods/NightSignal/*`.
+- `kw-extreme/kw-extreme.exe` — standalone 64-bit Vulkan/DX12 extreme-scale C&C skirmish prototype (`1,000 vs 1,000` bases / `100k–1M` units, auto-loads models & textures from your Steam Kane's Wrath `.big` files; see `kw-extreme/README.md`).
 - `upload-logs.ps1` — collects diagnostic logs and uploads them to the host's write-only S3 bucket.
 - `TROUBLESHOOTING.md` — fixes for Windows Defender false positives, Direct3D crashes, desyncs, log uploads, and clean uninstall.
